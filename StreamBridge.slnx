@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../StreamBridgeLive/StreamBridgeLive.csproj" />
+  <Project Path="StreamBridge.csproj" />
+</Solution>

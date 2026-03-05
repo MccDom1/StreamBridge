@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>StreamBridge Live</title>
+</head>
+
+<body>
+
+    <h2>StreamBridge Live Dashboard</h2>
+
+    <div id="frames"></div>
+    <div id="telemetry"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+
+    <script>
+
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/streamHub")
+            .build();
+
+        connection.on("ReceiveFrame", frame => {
+
+            document.getElementById("frames").innerHTML =
+                "Frame " + frame.frameId +
+                " | Latency: " + frame.latency +
+                " | Status: " + frame.status;
+
+        });
+
+        connection.on("Telemetry", data => {
+
+            document.getElementById("telemetry").innerHTML =
+                "Sent: " + data.framesSent +
+                " | Received: " + data.framesReceived +
+                " | Dropped: " + data.framesDropped +
+                " | FPS: " + data.fps;
+
+        });
+
+        connection.start();
+
+    </script>
+
+</body>
+</html>
